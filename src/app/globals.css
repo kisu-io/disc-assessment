@@ -1,26 +1,92 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Print-specific styles */
+@media print {
+  @page {
+    margin: 0.75in;
+    size: letter;
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  
+  * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  
+  body {
+    background: white !important;
+    color: black !important;
+    font-size: 12pt;
+    line-height: 1.4;
+  }
+  
+  /* Hide elements not needed in print */
+  .no-print,
+  button,
+  .print-hide {
+    display: none !important;
+  }
+  
+  /* Ensure good page breaks */
+  .print-break-before {
+    page-break-before: always;
+  }
+  
+  .print-break-after {
+    page-break-after: always;
+  }
+  
+  .print-avoid-break {
+    page-break-inside: avoid;
+  }
+  
+  /* Chart specific print adjustments */
+  .recharts-wrapper {
+    width: 100% !important;
+    height: 300px !important;
+  }
+  
+  /* Ensure borders and backgrounds show */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  
+  /* Optimize text for print */
+  h1, h2, h3, h4, h5, h6 {
+    page-break-after: avoid;
+    margin-top: 0.5em;
+    margin-bottom: 0.25em;
+  }
+  
+  p {
+    margin-bottom: 0.5em;
+  }
+  
+  /* Table and list optimization */
+  ul, ol {
+    margin-bottom: 0.5em;
+  }
+  
+  li {
+    margin-bottom: 0.25em;
+  }
+  
+  /* Links for print */
+  a {
+    color: inherit;
+    text-decoration: underline;
+  }
+  
+  /* Ensure score cards print nicely */
+  [class*="ScoreCard"] {
+    border: 1px solid #ccc !important;
+    margin-bottom: 1em;
+    page-break-inside: avoid;
+  }
+  
+  /* Radar chart container */
+  [class*="ChartContainer"] {
+    height: 250px !important;
+  }
 }
